@@ -13,7 +13,7 @@ fn main() {
     let mut app = App::new("Meu ovo", 450, 450);
     let fps = 60;
 
-    app.entitys.push(Entity::new((50, 50)));
+    app.entitys.push(Box::new(Entity::new(50, 50)));
 
     'running: loop {
         if !app.running {

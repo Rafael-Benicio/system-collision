@@ -1,9 +1,6 @@
 use sdl2::event::Event;
-use std::u8;
-
 use sdl2::pixels::Color;
 use sdl2::rect::Rect;
-
 
 #[allow(dead_code)]
 pub trait GameObject: Update + Draw + Control {}
@@ -25,10 +22,7 @@ pub trait Draw {
     #[allow(dead_code)]
     fn set_color(&mut self, _r: u8, _g: u8, _b: u8) {}
 
-    #[allow(dead_code)]
-    fn get_color(&self) -> Option<Color> {
-        None
-    }
+    fn get_color(&self) -> Color;
 
     fn get_draw_rect(&self) -> &Rect;
 }

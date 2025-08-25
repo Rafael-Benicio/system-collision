@@ -1,35 +1,24 @@
-use crate::app::game_object::Control;
-use crate::app::game_object::Draw;
-use crate::app::game_object::Update;
-use crate::draw_simple_rect;
-use crate::entity::Entity;
-use crate::keydown;
-use crate::Color;
+use crate::app::game_object::GameObject;
 use crate::Event::KeyDown;
-use crate::Keycode;
+use crate::{draw_simple_rect, keydown, Color, Keycode};
+
 use sdl2::event::Event;
 use sdl2::image::LoadTexture;
-use sdl2::render::Canvas;
-use sdl2::render::Texture;
-use sdl2::render::TextureCreator;
-use sdl2::video::Window;
-use sdl2::video::WindowContext;
-use sdl2::EventPump;
-use sdl2::Sdl;
-use sdl2::VideoSubsystem;
+use sdl2::render::{Canvas, Texture, TextureCreator};
+use sdl2::video::{Window, WindowContext};
+use sdl2::{EventPump, Sdl, VideoSubsystem};
+
 use std::collections::HashMap;
 use std::path::Path;
-
 
 pub struct App<'a> {
     window: Canvas<Window>,
     texture_creator: TextureCreator<WindowContext>,
     texture: HashMap<String, Texture<'a>>,
     event_pump: EventPump,
-    pub entitys: Vec<Entity>,
+    pub entitys: Vec<Box<dyn GameObject>>,
     pub running: bool,
 }
-
 
 impl<'a> App<'a> {
     pub fn new(title: &str, width: u32, height: u32) -> App<'a> {
