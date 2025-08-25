@@ -1,18 +1,22 @@
-use crate::app::game_object::GameObject;
-use crate::Keycode;
-use crate::Event::KeyDown;
-use crate::keydown;
-use sdl2::event::Event;
+use crate::app::game_object::Control;
+use crate::app::game_object::Draw;
+use crate::app::game_object::Update;
+use crate::draw_simple_rect;
 use crate::entity::Entity;
-use sdl2::EventPump;
-use sdl2::Sdl;
-use sdl2::VideoSubsystem;
+use crate::keydown;
+use crate::Color;
+use crate::Event::KeyDown;
+use crate::Keycode;
+use sdl2::event::Event;
 use sdl2::image::LoadTexture;
 use sdl2::render::Canvas;
 use sdl2::render::Texture;
 use sdl2::render::TextureCreator;
 use sdl2::video::Window;
 use sdl2::video::WindowContext;
+use sdl2::EventPump;
+use sdl2::Sdl;
+use sdl2::VideoSubsystem;
 use std::collections::HashMap;
 use std::path::Path;
 
@@ -20,7 +24,7 @@ pub struct App<'a> {
     window: Canvas<Window>,
     texture_creator: TextureCreator<WindowContext>,
     texture: HashMap<String, Texture<'a>>,
-    event_pump : EventPump,
+    event_pump: EventPump,
     pub entitys: Vec<Entity>,
     pub running: bool,
 }
@@ -42,14 +46,14 @@ impl<'a> App<'a> {
 
         let event_pump = sdl_context.event_pump().unwrap();
 
-            App {
-                texture: Default::default(),
-                texture_creator: window.texture_creator(),
-                window,
-                event_pump,
-                entitys: vec![],
-                running: true,
-            }
+        App {
+            texture: Default::default(),
+            texture_creator: window.texture_creator(),
+            window,
+            event_pump,
+            entitys: vec![],
+            running: true,
+        }
     }
 
     #[allow(dead_code)]
@@ -62,27 +66,38 @@ impl<'a> App<'a> {
         };
     }
 
-    pub fn get_window(&mut self) -> &mut Canvas<sdl2::video::Window> {
-        &mut self.window
-    }
-
     #[allow(dead_code)]
     pub fn get_textures(&mut self) -> &mut HashMap<String, Texture<'a>> {
         &mut self.texture
     }
 
-    pub fn event_player(&mut self) {
+    pub fn input_itens(&mut self) {
         for mut event in self.event_pump.poll_iter() {
             match event {
-                Event::Quit { .. } | keydown!(Keycode::Escape) => self.running= false,
+                Event::Quit { .. } | keydown!(Keycode::Escape) => self.running = false,
                 _ => {
                     if let Some(entity) = self.entitys.first_mut() {
                         entity.input(&mut event)
                     }
-
                 }
             }
         }
     }
 
+    pub fn render_itens(&mut self) {
+        self.window.set_draw_color(Color::RGB(0, 0, 0));
+        self.window.clear();
+
+        for entity in self.entitys.iter_mut() {
+            draw_simple_rect!(self.window, entity);
+        }
+
+        self.window.present();
+    }
+
+    pub fn update_itens(&mut self) {
+        for entity in self.entitys.iter_mut() {
+            entity.update();
+        }
+    }
 }
