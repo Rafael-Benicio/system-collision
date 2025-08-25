@@ -1,3 +1,4 @@
+use crate::collision::vector2d::Vector2D;
 use sdl2::rect::Rect;
 use crate::app::game_object::GameObject;
 use crate::collision::collision_body::CollisionBody;

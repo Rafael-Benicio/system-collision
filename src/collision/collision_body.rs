@@ -1,3 +1,6 @@
+
+use crate::collision::vector2d::Vector2D;
+
 #[derive(Clone)]
 pub struct CollisionBody {
     pub position: Vector2D<i32>,
