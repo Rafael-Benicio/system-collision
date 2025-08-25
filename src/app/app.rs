@@ -20,6 +20,7 @@ use sdl2::VideoSubsystem;
 use std::collections::HashMap;
 use std::path::Path;
 
+
 pub struct App<'a> {
     window: Canvas<Window>,
     texture_creator: TextureCreator<WindowContext>,
@@ -28,6 +29,8 @@ pub struct App<'a> {
     pub entitys: Vec<Entity>,
     pub running: bool,
 }
+
+
 impl<'a> App<'a> {
     pub fn new(title: &str, width: u32, height: u32) -> App<'a> {
         let sdl_context: Sdl = sdl2::init().expect("Erro in sdl2 init");
@@ -71,6 +74,7 @@ impl<'a> App<'a> {
         &mut self.texture
     }
 
+    #[allow(dead_code)]
     pub fn input_itens(&mut self) {
         for mut event in self.event_pump.poll_iter() {
             match event {
@@ -84,6 +88,7 @@ impl<'a> App<'a> {
         }
     }
 
+    #[allow(dead_code)]
     pub fn render_itens(&mut self) {
         self.window.set_draw_color(Color::RGB(0, 0, 0));
         self.window.clear();
@@ -95,6 +100,7 @@ impl<'a> App<'a> {
         self.window.present();
     }
 
+    #[allow(dead_code)]
     pub fn update_itens(&mut self) {
         for entity in self.entitys.iter_mut() {
             entity.update();
