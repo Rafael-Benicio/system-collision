@@ -1,11 +1,11 @@
 
-use crate::collision::vector2d::Vector2D;
+use crate::vector::vector2d::Vector2D;
 
 #[derive(Clone)]
 pub struct CollisionBody {
     pub position: Vector2D<i32>,
-    pub proportions: Vector2D<u32>,
-    pub is_colliding: bool,
+    proportions: Vector2D<u32>,
+    is_colliding: bool,
 }
 
 impl CollisionBody {
@@ -24,18 +24,27 @@ impl CollisionBody {
         self.position.x = x;
     }
 
+    #[allow(dead_code)]
+    pub fn is_colliding(&self) -> bool {
+        self.is_colliding
+    }
+
+    #[allow(dead_code)]
     pub fn top_side(&self) -> i32 {
         self.position.y
     }
 
+    #[allow(dead_code)]
     pub fn botton_side(&self) -> i32 {
         self.position.y + self.proportions.y as i32
     }
 
+    #[allow(dead_code)]
     pub fn left_side(&self) -> i32 {
         self.position.x
     }
 
+    #[allow(dead_code)]
     pub fn right_side(&self) -> i32 {
         self.position.x + self.proportions.x as i32
     }
