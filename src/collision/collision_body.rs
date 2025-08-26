@@ -19,12 +19,17 @@ impl CollisionBody {
         }
     }
 
-    pub fn set_position(&mut self, x: i32, _y: i32) {
+    pub fn set_position(&mut self, x: i32, y: i32) {
         self.position.x = x;
+        self.position.y = y;
     }
 
     pub fn set_is_colliting(&mut self, new_state: bool) {
         self.is_colliding = new_state
+    }
+
+    pub fn get_is_colliting(&self) -> bool {
+        self.is_colliding
     }
 
     #[allow(dead_code)]
