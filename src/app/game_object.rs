@@ -4,9 +4,9 @@ use sdl2::pixels::Color;
 use sdl2::rect::Rect;
 
 #[allow(dead_code)]
-pub trait GameObject: Update + Draw + Control + BoxCollision {}
+pub trait GameObject: Update + Draw + Control + CollisionArea {}
 
-pub trait BoxCollision {
+pub trait CollisionArea {
         #[allow(dead_code)]
         fn get_collision_body(&mut self) -> Option<&mut CollisionBody> {
                 None

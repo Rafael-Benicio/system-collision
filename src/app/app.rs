@@ -104,7 +104,7 @@ impl<'a> App<'a> {
                         for head in 1..e {
                                 let (left, right) = self.entitys.split_at_mut(head);
                                 let last = left.len() - 1;
-                                
+
                                 let rect_1 = left[last].get_collision_body();
                                 if rect_1.is_none() {
                                         continue;

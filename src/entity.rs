@@ -1,4 +1,4 @@
-use crate::app::game_object::{BoxCollision, Control, Draw, GameObject, Update};
+use crate::app::game_object::{CollisionArea, Control, Draw, GameObject, Update};
 use crate::collision::collision_body::CollisionBody;
 use crate::vector::vector2d::Vector2D;
 use crate::Event::KeyDown;
@@ -43,7 +43,7 @@ impl Entity {
 
 impl GameObject for Entity {}
 
-impl BoxCollision for Entity {
+impl CollisionArea for Entity {
         fn get_collision_body(&mut self) -> Option<&mut CollisionBody> {
                 Some(&mut self.fisic_body)
         }
