@@ -103,13 +103,24 @@ impl<'a> App<'a> {
 
                         for head in 1..e {
                                 let (left, right) = self.entitys.split_at_mut(head);
-                                let l = left.len();
+                                let last = left.len() - 1;
+                                
+                                let rect_1 = left[last].get_collision_body();
+                                if rect_1.is_none() {
+                                        continue;
+                                }
+
+                                let rect_1 = rect_1.unwrap();
 
                                 for i in 0..right.len() {
-                                        Shapes::aabb_collision(
-                                                &mut left[l - 1].get_collision_body().unwrap(),
-                                                &mut right[i].get_collision_body().unwrap(),
-                                        );
+                                        let rect_2 = right[i].get_collision_body();
+                                        if rect_2.is_none() {
+                                                continue;
+                                        }
+
+                                        let rect_2 = rect_2.unwrap();
+
+                                        Shapes::aabb_collision(rect_1, rect_2);
                                 }
                         }
                 }
