@@ -86,7 +86,7 @@ impl<'a> App<'a> {
                 self.window.clear();
 
                 for entity in self.entitys.iter_mut() {
-                        draw_simple_rect!(self.window, entity);
+                        draw_simple_rect!(self.window, *entity.get_draw_rect(), entity.get_color());
                 }
 
                 self.window.present();
