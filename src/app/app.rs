@@ -95,7 +95,9 @@ impl<'a> App<'a> {
         #[allow(dead_code)]
         pub fn collision_itens(&mut self) {
                 for entity in self.entitys.iter_mut() {
-                        entity.get_collision_body().unwrap().set_is_colliting(false);
+                        if let Some(fisic_body) = entity.get_collision_body(){
+                                fisic_body.set_is_colliting(false);
+                        }
                 }
 
                 if self.entitys.len() >= 2 {
