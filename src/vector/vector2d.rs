@@ -1,12 +1,67 @@
-#[derive(Clone)]
+use std::default::Default;
+use std::ops::{Add, Mul, Neg, Sub};
+
+#[derive(Clone, Copy, Debug)]
 pub struct Vector2D<T> {
     pub x: T,
     pub y: T,
 }
 
-impl<T> Vector2D<T> {
+impl<T: Add<Output = T> + Neg<Output = T> + Mul<Output = T> + Default + Copy + Sub<Output = T>>
+    Vector2D<T>
+{
     pub fn new(x: T, y: T) -> Vector2D<T> {
         Vector2D { x, y }
+    }
+
+    #[allow(dead_code)]
+    pub fn dot(&self, other: &Vector2D<T>) -> T {
+        self.x * other.x + self.y * other.y
+    }
+
+    #[allow(dead_code)]
+    pub fn perpendicular(&self) -> Vector2D<T> {
+        Vector2D::new(-self.y, self.x)
+    }
+}
+
+impl Vector2D<i32> {
+    #[allow(dead_code)]
+    pub fn normalize(&self) -> Vector2D<i32> {
+        let length = (self.x * self.x + self.y * self.y).isqrt();
+
+        if length == 0 {
+            return Vector2D::new(0, 0);
+        }
+
+        Vector2D::new(self.x / length, self.y / length)
+    }
+}
+
+impl Sub for Vector2D<i32> {
+    type Output = Vector2D<i32>;
+    fn sub(self, other: Vector2D<i32>) -> Self::Output {
+        Vector2D::new(&self.x - &other.x, &self.y - &other.y)
+    }
+}
+
+impl Sub for Vector2D<f32> {
+    type Output = Vector2D<f32>;
+    fn sub(self, other: Vector2D<f32>) -> Self::Output {
+        Vector2D::new(&self.x - &other.x, &self.y - &other.y)
+    }
+}
+
+impl Vector2D<f32> {
+    #[allow(dead_code)]
+    pub fn normalize(&self) -> Vector2D<f32> {
+        let length = (self.x * self.x + self.y * self.y).sqrt();
+
+        if length == 0.0 {
+            return Vector2D::new(0.0, 0.0);
+        }
+
+        Vector2D::new(self.x / length, self.y / length)
     }
 }
 
