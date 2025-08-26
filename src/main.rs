@@ -8,6 +8,7 @@ use std::time::Duration;
 mod app;
 mod collision;
 mod entity;
+mod vector;
 
 fn main() {
     let mut app = App::new("Meu ovo", 450, 450);

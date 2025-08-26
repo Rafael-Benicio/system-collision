@@ -1,34 +1,93 @@
-use crate::collision::vector2d::Vector2D;
-use sdl2::rect::Rect;
-use crate::app::game_object::GameObject;
+use crate::vector::vector2d::Vector2D;
+use crate::app::game_object::{Control, Draw, GameObject, Update};
 use crate::collision::collision_body::CollisionBody;
+use crate::Event::KeyDown;
+use crate::{keydown, Color};
+
 use sdl2::event::Event;
+use sdl2::keyboard::Keycode;
+use sdl2::rect::Rect;
+
+const ACCEL: f32 = 5.0;
 
 pub struct Entity {
     position: Vector2D<i32>,
-    rect :Rect,
+    rect: Rect,
     fisic_body: CollisionBody,
+    aceleration_vector: Vector2D<f32>,
+    pub color: Color,
 }
 
-impl Entity{
-    pub fn new(size: (u32,u32)) -> Entity {
-        let position_x: i32 = (size.0 ) as i32;
-        let position_y: i32 = (size.1 ) as i32;
+impl Entity {
+    pub fn new(size_x: u32, size_y: u32) -> Entity {
+        let position_x: i32 = (size_x) as i32;
+        let position_y: i32 = (size_y) as i32;
 
-        let proportions_w: u32 = size.0;
-        let proportions_h: u32 = size.1;
+        let proportions_w: u32 = size_x;
+        let proportions_h: u32 = size_y;
 
-
-        Entity{
+        Entity {
+            color: Color::RGB(255, 255, 255),
+            aceleration_vector: Vector2D::default(),
             position: Vector2D::new(position_x, position_y),
             rect: Rect::new(position_x, position_y, proportions_w, proportions_h),
-            fisic_body: CollisionBody::new(position_x, position_y, proportions_w, proportions_h)
+            fisic_body: CollisionBody::new(position_x, position_y, proportions_w, proportions_h),
         }
     }
 }
 
-impl GameObject for Entity {
-    fn render(&self) {}
-    fn input(&self, _event_pump: &mut Event) {}
-    fn update(&self) {}
+impl GameObject for Entity {}
+
+impl Update for Entity {
+    fn update(&mut self) {
+        let x = (self.position.x as f32 + self.aceleration_vector.x) as i32;
+        let y = (self.position.y as f32 + self.aceleration_vector.y) as i32;
+        self.set_position(x, y);
+
+        self.aceleration_vector.x = self.aceleration_vector.x as f32 * 0.9;
+        self.aceleration_vector.y = self.aceleration_vector.y as f32 * 0.9;
+    }
 }
+
+impl Control for Entity {
+    fn input(&mut self, event: &mut Event) {
+        match event {
+            keydown!(Keycode::Left) | keydown!(Keycode::A) => {
+                self.aceleration_vector = Vector2D::new(-ACCEL, self.aceleration_vector.y)
+            }
+            keydown!(Keycode::Right) | keydown!(Keycode::D) => {
+                self.aceleration_vector = Vector2D::new(ACCEL, self.aceleration_vector.y)
+            }
+            keydown!(Keycode::Up) | keydown!(Keycode::W) => {
+                self.aceleration_vector = Vector2D::new(self.aceleration_vector.x, -ACCEL)
+            }
+            keydown!(Keycode::Down) | keydown!(Keycode::S) => {
+                self.aceleration_vector = Vector2D::new(self.aceleration_vector.x, ACCEL)
+            }
+            _ => {}
+        };
+    }
+
+    fn set_position(&mut self, x: i32, y: i32) {
+        self.position.x = x;
+        self.position.y = y;
+        self.rect.x = x;
+        self.rect.y = y;
+        self.fisic_body.set_position(x, y);
+    }
+}
+
+impl Draw for Entity {
+    fn set_color(&mut self, r: u8, g: u8, b: u8) {
+        self.color = Color::RGB(r, g, b)
+    }
+
+    fn get_color(&self) -> Color {
+        self.color
+    }
+
+    fn get_draw_rect(&self) -> &Rect {
+        &self.rect
+    }
+}
+
