@@ -1,4 +1,3 @@
-
 use crate::vector::vector2d::Vector2D;
 
 #[derive(Clone)]
@@ -22,6 +21,10 @@ impl CollisionBody {
 
     pub fn set_position(&mut self, x: i32, _y: i32) {
         self.position.x = x;
+    }
+
+    pub fn set_is_colliting(&mut self, new_state: bool) {
+        self.is_colliding = new_state
     }
 
     #[allow(dead_code)]
