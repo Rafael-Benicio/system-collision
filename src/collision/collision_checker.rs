@@ -16,11 +16,7 @@ impl Shapes {
             && fisic_body.top_side() < rect.botton_side()
         {
             fisic_body.set_is_colliting(true);
-            return;
-        } 
-        
-        fisic_body.set_is_colliting(false);
-        
+        }         
     }
 
     #[allow(dead_code)]
