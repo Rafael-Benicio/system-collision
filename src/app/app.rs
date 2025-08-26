@@ -1,4 +1,5 @@
 use crate::app::game_object::GameObject;
+use crate::collision::collision_checker::Shapes;
 use crate::Event::KeyDown;
 use crate::{draw_simple_rect, keydown, Color, Keycode};
 
@@ -87,6 +88,30 @@ impl<'a> App<'a> {
         }
 
         self.window.present();
+    }
+
+    #[allow(dead_code)]
+    pub fn collision_itens(&mut self){
+        for entity in self.entitys.iter_mut() {
+            entity.get_collision_body().unwrap().set_is_colliting(false);
+        }
+ 
+        if self.entitys.len() >= 2 {
+            let e = self.entitys.len();
+
+
+            for head in 1..e{
+                let (left,right) = self.entitys.split_at_mut(head);
+                let l = left.len();
+
+                for i in 0..right.len() {                    
+                    Shapes::aabb_collision(
+                        &mut left[l-1].get_collision_body().unwrap(),
+                        &right[i].get_collision_body_ref().unwrap(),
+                    );
+                }
+            }
+        }
     }
 
     #[allow(dead_code)]
