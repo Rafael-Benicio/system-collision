@@ -1,21 +1,18 @@
 use crate::collision::collision_body::CollisionBody;
 use crate::Vector2D;
 
-pub enum Shapes {
-    Triangle,
-    Square,
-    Circle,
-}
+pub enum Shapes {}
 
 impl Shapes {
     #[allow(dead_code)]
-    pub fn aabb_collision(fisic_body: &mut CollisionBody, rect: &CollisionBody) {
+    pub fn aabb_collision(fisic_body: &mut CollisionBody, rect: &mut CollisionBody) {
         if rect.right_side() > fisic_body.left_side()
             && fisic_body.right_side() > rect.left_side()
             && fisic_body.botton_side() > rect.top_side()
             && fisic_body.top_side() < rect.botton_side()
         {
             fisic_body.set_is_colliting(true);
+            rect.set_is_colliting(true);
         }         
     }
 

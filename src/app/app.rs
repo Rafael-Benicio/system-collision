@@ -107,7 +107,7 @@ impl<'a> App<'a> {
                 for i in 0..right.len() {                    
                     Shapes::aabb_collision(
                         &mut left[l-1].get_collision_body().unwrap(),
-                        &right[i].get_collision_body_ref().unwrap(),
+                        &mut right[i].get_collision_body().unwrap(),
                     );
                 }
             }

@@ -1,6 +1,6 @@
-use crate::vector::vector2d::Vector2D;
-use crate::app::game_object::{Control, Draw, GameObject, Update};
+use crate::app::game_object::{BoxCollision, Control, Draw, GameObject, Update};
 use crate::collision::collision_body::CollisionBody;
+use crate::vector::vector2d::Vector2D;
 use crate::Event::KeyDown;
 use crate::{keydown, Color};
 
@@ -8,20 +8,20 @@ use sdl2::event::Event;
 use sdl2::keyboard::Keycode;
 use sdl2::rect::Rect;
 
-const ACCEL: f32 = 5.0;
+const ACCEL: f32 = 3.0;
 
 pub struct Entity {
     position: Vector2D<i32>,
     rect: Rect,
-    fisic_body: CollisionBody,
     aceleration_vector: Vector2D<f32>,
+    pub fisic_body: CollisionBody,
     pub color: Color,
 }
 
 impl Entity {
-    pub fn new(size_x: u32, size_y: u32) -> Entity {
-        let position_x: i32 = (size_x) as i32;
-        let position_y: i32 = (size_y) as i32;
+    pub fn new(pos_x: i32, pos_y: i32, size_x: u32, size_y: u32) -> Entity {
+        let position_x: i32 = pos_x;
+        let position_y: i32 = pos_y;
 
         let proportions_w: u32 = size_x;
         let proportions_h: u32 = size_y;
@@ -38,6 +38,16 @@ impl Entity {
 
 impl GameObject for Entity {}
 
+impl BoxCollision for Entity {
+    fn get_collision_body(&mut self) -> Option<&mut CollisionBody> {
+        Some(&mut self.fisic_body)
+    }
+
+    fn get_collision_body_ref(&self) -> Option<&CollisionBody> {
+        Some(&self.fisic_body)
+    }
+}
+
 impl Update for Entity {
     fn update(&mut self) {
         let x = (self.position.x as f32 + self.aceleration_vector.x) as i32;
@@ -46,7 +56,14 @@ impl Update for Entity {
 
         self.aceleration_vector.x = self.aceleration_vector.x as f32 * 0.9;
         self.aceleration_vector.y = self.aceleration_vector.y as f32 * 0.9;
+
+        if self.fisic_body.get_is_colliting() {
+            self.set_color(255,0,0);
+        }else{
+            self.set_color(255,255,255);
+        }
     }
+
 }
 
 impl Control for Entity {
@@ -90,4 +107,3 @@ impl Draw for Entity {
         &self.rect
     }
 }
-
