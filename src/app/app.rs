@@ -1,5 +1,4 @@
 use crate::app::game_object::GameObject;
-use crate::collision::collision_checker::Shapes;
 use crate::Event::KeyDown;
 use crate::{draw_simple_rect, keydown, Color, Keycode};
 
@@ -107,12 +106,7 @@ impl<'a> App<'a> {
                                 let (left, right) = self.entitys.split_at_mut(head);
                                 let last = left.len() - 1;
 
-                                let rect_1 = left[last].get_collision_body();
-                                if rect_1.is_none() {
-                                        continue;
-                                }
-
-                                let rect_1 = rect_1.unwrap();
+                                let rect_1 = &mut left[last];
 
                                 for i in 0..right.len() {
                                         let rect_2 = right[i].get_collision_body();
@@ -122,7 +116,10 @@ impl<'a> App<'a> {
 
                                         let rect_2 = rect_2.unwrap();
 
-                                        Shapes::aabb_collision(rect_1, rect_2);
+                                        if rect_1.is_colliding(rect_2){
+                                                rect_1.get_collision_body().unwrap().set_is_colliting(true);
+                                                rect_2.set_is_colliting(true);
+                                        }
                                 }
                         }
                 }

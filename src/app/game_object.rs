@@ -16,6 +16,9 @@ pub trait CollisionArea {
         fn get_collision_body_ref(&self) -> Option<&CollisionBody> {
                 None
         }
+
+        #[allow(dead_code)]
+        fn is_colliding(&mut self, _entity :&mut CollisionBody ) -> bool {false}
 }
 
 pub trait Control {

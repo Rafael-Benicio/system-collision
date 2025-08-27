@@ -1,5 +1,6 @@
 use crate::app::game_object::{CollisionArea, Control, Draw, GameObject, Update};
 use crate::collision::collision_body::CollisionBody;
+use crate::collision::collision_checker::Shapes;
 use crate::vector::vector2d::Vector2D;
 use crate::Event::KeyDown;
 use crate::{keydown, Color};
@@ -50,6 +51,10 @@ impl CollisionArea for Entity {
 
         fn get_collision_body_ref(&self) -> Option<&CollisionBody> {
                 Some(&self.fisic_body)
+        }
+
+        fn is_colliding(&mut self, rect: &mut CollisionBody) -> bool {
+                Shapes::aabb_collision(&mut self.fisic_body, rect)
         }
 }
 
