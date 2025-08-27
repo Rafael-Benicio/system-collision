@@ -1,7 +1,12 @@
 use crate::collision::collision_body::CollisionBody;
 use crate::Vector2D;
 
-pub enum Shapes {}
+#[derive(Clone)]
+pub enum Shapes {
+        TRINANGLE,
+        SQUARE,
+        CIRCLE
+}
 
 impl Shapes {
         #[allow(dead_code)]

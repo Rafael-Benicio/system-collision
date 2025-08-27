@@ -1,8 +1,11 @@
 use crate::vector::vector2d::Vector2D;
 
+use super::collision_checker::Shapes;
+
 #[derive(Clone)]
 pub struct CollisionBody {
         pub position: Vector2D<i32>,
+        shape: Shapes,
         proportions: Vector2D<u32>,
         is_colliding: bool,
 }
@@ -10,6 +13,7 @@ pub struct CollisionBody {
 impl CollisionBody {
         pub fn new(x: i32, y: i32, width: u32, height: u32) -> Self {
                 CollisionBody {
+                        shape: Shapes::SQUARE,
                         position: Vector2D { x, y },
                         proportions: Vector2D {
                                 x: width,
