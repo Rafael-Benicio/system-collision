@@ -1,24 +1,28 @@
-use crate::collision::collision_body::CollisionBody;
 use sdl2::event::Event;
 use sdl2::pixels::Color;
 use sdl2::rect::Rect;
 
 #[allow(dead_code)]
-pub trait GameObject: Update + Draw + Control + CollisionArea {}
+pub trait GameObject<T>: Update + Draw + Control + CollisionArea<T> {}
 
-pub trait CollisionArea {
+pub trait CollisionArea<T> {
         #[allow(dead_code)]
-        fn get_collision_body(&mut self) -> Option<&mut CollisionBody> {
+        fn get_collision_body(&mut self) -> Option<&mut T> {
                 None
         }
 
         #[allow(dead_code)]
-        fn get_collision_body_ref(&self) -> Option<&CollisionBody> {
+        fn get_collision_body_ref(&self) -> Option<&T> {
                 None
         }
 
         #[allow(dead_code)]
-        fn is_colliding(&mut self, _entity :&mut CollisionBody ) -> bool {false}
+        fn is_colliding(&mut self, _entity :&mut T ) -> bool {false}
+
+        #[allow(dead_code)]
+        fn set_collision_status(&mut self, _state:bool) {}
+
+
 }
 
 pub trait Control {

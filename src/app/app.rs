@@ -11,17 +11,17 @@ use sdl2::{EventPump, Sdl, VideoSubsystem};
 use std::collections::HashMap;
 use std::path::Path;
 
-pub struct App<'a> {
+pub struct App<'a, T> {
         window: Canvas<Window>,
         texture_creator: TextureCreator<WindowContext>,
         texture: HashMap<String, Texture<'a>>,
         event_pump: EventPump,
-        pub entitys: Vec<Box<dyn GameObject>>,
+        pub entitys: Vec<Box<dyn GameObject<T>>>,
         pub running: bool,
 }
 
-impl<'a> App<'a> {
-        pub fn new(title: &str, width: u32, height: u32) -> App<'a> {
+impl<'a, T> App<'a, T> {
+        pub fn new(title: &str, width: u32, height: u32) -> App<'a, T> {
                 let sdl_context: Sdl = sdl2::init().expect("Erro in sdl2 init");
                 let video_subsystem: VideoSubsystem = sdl_context
                         .video()
@@ -94,9 +94,7 @@ impl<'a> App<'a> {
         #[allow(dead_code)]
         pub fn collision_itens(&mut self) {
                 for entity in self.entitys.iter_mut() {
-                        if let Some(fisic_body) = entity.get_collision_body(){
-                                fisic_body.set_is_colliting(false);
-                        }
+                        entity.set_collision_status(false);
                 }
 
                 if self.entitys.len() >= 2 {
@@ -106,19 +104,20 @@ impl<'a> App<'a> {
                                 let (left, right) = self.entitys.split_at_mut(head);
                                 let last = left.len() - 1;
 
-                                let rect_1 = &mut left[last];
+                                let entity_1 = &mut left[last];
 
                                 for i in 0..right.len() {
-                                        let rect_2 = right[i].get_collision_body();
-                                        if rect_2.is_none() {
+                                        let entity_2 = &mut right[i];
+
+                                        let rect =  entity_2.get_collision_body();
+                                        
+                                        if rect.is_none(){
                                                 continue;
                                         }
 
-                                        let rect_2 = rect_2.unwrap();
-
-                                        if rect_1.is_colliding(rect_2){
-                                                rect_1.get_collision_body().unwrap().set_is_colliting(true);
-                                                rect_2.set_is_colliting(true);
+                                        if entity_1.is_colliding(rect.unwrap()){
+                                                entity_1.set_collision_status(true);
+                                                entity_2.set_collision_status(true);
                                         }
                                 }
                         }

@@ -42,9 +42,9 @@ impl Entity {
         }
 }
 
-impl GameObject for Entity {}
+impl GameObject<CollisionBody> for Entity {}
 
-impl CollisionArea for Entity {
+impl CollisionArea<CollisionBody> for Entity {
         fn get_collision_body(&mut self) -> Option<&mut CollisionBody> {
                 Some(&mut self.fisic_body)
         }
@@ -55,6 +55,10 @@ impl CollisionArea for Entity {
 
         fn is_colliding(&mut self, rect: &mut CollisionBody) -> bool {
                 Shapes::aabb_collision(&mut self.fisic_body, rect)
+        }
+
+        fn set_collision_status(&mut self, state:bool) {
+            self.fisic_body.set_is_colliting(state);
         }
 }
 
