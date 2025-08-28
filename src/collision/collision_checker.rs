@@ -1,11 +1,11 @@
 use crate::collision::collision_body::CollisionBody;
 use crate::Vector2D;
 
-#[derive(Clone)]
+#[derive(Clone, Copy)]
 pub enum Shapes {
         TRINANGLE,
         SQUARE,
-        CIRCLE
+        CIRCLE,
 }
 
 impl Shapes {

@@ -37,6 +37,18 @@ impl CollisionBody {
         }
 
         #[allow(dead_code)]
+        pub fn check_is_colliding(&mut self, body: &mut CollisionBody) {
+                match (self.shape, body.shape) {
+                        (Shapes::SQUARE, Shapes::SQUARE) => {
+                                let res = Shapes::aabb_collision(self, body);
+                                self.set_is_colliting(res);
+                        }
+                        (_,_) => {return;}
+                }
+
+        }
+
+        #[allow(dead_code)]
         pub fn is_colliding(&self) -> bool {
                 self.is_colliding
         }
