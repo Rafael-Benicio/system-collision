@@ -12,12 +12,7 @@ pub trait CollisionArea<T> {
         }
 
         #[allow(dead_code)]
-        fn get_collision_body_ref(&self) -> Option<&T> {
-                None
-        }
-
-        #[allow(dead_code)]
-        fn check_collision(&mut self, _entity: &mut T){}
+        fn check_collision(&mut self, _entity: &mut T) {}
 
         #[allow(dead_code)]
         fn set_collision_status(&mut self, _state: bool) {}
