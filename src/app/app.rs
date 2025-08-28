@@ -109,16 +109,13 @@ impl<'a, T> App<'a, T> {
                                 for i in 0..right.len() {
                                         let entity_2 = &mut right[i];
 
-                                        let rect =  entity_2.get_collision_body();
-                                        
-                                        if rect.is_none(){
+                                        let rect = entity_2.get_collision_body();
+
+                                        if rect.is_none() {
                                                 continue;
                                         }
 
-                                        if entity_1.is_colliding(rect.unwrap()){
-                                                entity_1.set_collision_status(true);
-                                                entity_2.set_collision_status(true);
-                                        }
+                                        entity_1.check_collision(rect.unwrap());
                                 }
                         }
                 }

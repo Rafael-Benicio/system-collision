@@ -17,12 +17,10 @@ pub trait CollisionArea<T> {
         }
 
         #[allow(dead_code)]
-        fn is_colliding(&mut self, _entity :&mut T ) -> bool {false}
+        fn check_collision(&mut self, _entity: &mut T){}
 
         #[allow(dead_code)]
-        fn set_collision_status(&mut self, _state:bool) {}
-
-
+        fn set_collision_status(&mut self, _state: bool) {}
 }
 
 pub trait Control {
