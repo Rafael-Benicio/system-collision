@@ -42,6 +42,7 @@ impl CollisionBody {
                         (Shapes::SQUARE, Shapes::SQUARE) => {
                                 if Shapes::aabb_collision(self, body) {
                                         self.set_is_colliting(true);
+                                        body.set_is_colliting(true);
                                 }
                         }
                         (_, _) => {
