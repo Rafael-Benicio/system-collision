@@ -11,6 +11,7 @@ pub struct CollisionBody {
 }
 
 impl CollisionBody {
+        #[allow(dead_code)]
         pub fn new(x: i32, y: i32, width: u32, height: u32) -> Self {
                 CollisionBody {
                         shape: Shapes::SQUARE,
@@ -23,15 +24,18 @@ impl CollisionBody {
                 }
         }
 
+        #[allow(dead_code)]
         pub fn set_position(&mut self, x: i32, y: i32) {
                 self.position.x = x;
                 self.position.y = y;
         }
 
+        #[allow(dead_code)]
         pub fn set_is_colliting(&mut self, new_state: bool) {
                 self.is_colliding = new_state
         }
 
+        #[allow(dead_code)]
         pub fn get_is_colliting(&self) -> bool {
                 self.is_colliding
         }
