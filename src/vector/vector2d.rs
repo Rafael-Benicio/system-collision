@@ -7,6 +7,12 @@ pub struct Vector2D<T> {
         pub y: T,
 }
 
+impl<T> Vector2D<T> {
+        pub fn new(x: T, y: T) -> Vector2D<T> {
+                Vector2D { x, y }
+        }
+}
+
 impl<
                 T: Add<Output = T>
                         + Neg<Output = T>
@@ -16,10 +22,6 @@ impl<
                         + Sub<Output = T>,
         > Vector2D<T>
 {
-        pub fn new(x: T, y: T) -> Vector2D<T> {
-                Vector2D { x, y }
-        }
-
         #[allow(dead_code)]
         pub fn dot(&self, other: &Vector2D<T>) -> T {
                 self.x * other.x + self.y * other.y
