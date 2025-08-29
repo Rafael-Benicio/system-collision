@@ -1,6 +1,6 @@
+use crate::collision::collision_checker::Shapes;
 use crate::vector::vector2d::Vector2D;
 
-use super::collision_checker::Shapes;
 
 #[derive(Clone)]
 pub struct CollisionBody {

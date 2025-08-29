@@ -1,5 +1,5 @@
 use crate::collision::collision_body::CollisionBody;
-use crate::Vector2D;
+use crate::vector::vector2d::Vector2D;
 
 #[derive(Clone, Copy)]
 pub enum Shapes {
