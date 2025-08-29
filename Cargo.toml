@@ -1,5 +1,5 @@
 [package]
-name = "game"
+name = "system-collision"
 version = "0.1.0"
 edition = "2021"
 
@@ -9,6 +9,10 @@ default-features = false
 features = ["image"]
 
 
+[lib]
+path = "./src/lib.rs"
+
+
 [[bin]]
-name = "game"
+name = "system-collision"
 path = "src/main.rs"
