@@ -1,11 +1,28 @@
+use std::fmt;
+use std::fmt::{Display,Formatter};
 use std::default::Default;
 use std::ops::{Add, Mul, Neg, Sub};
+
 
 #[derive(Clone, Copy, Debug)]
 pub struct Vector2D<T> {
         pub x: T,
         pub y: T,
 }
+
+impl Display for Vector2D<i32>{
+        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { 
+                write!(f,"Vector2D<{},{}>", self.x, self.y)
+        }
+}
+
+impl Display for Vector2D<u32>{
+        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { 
+                write!(f,"Vector2D<{},{}>", self.x, self.y)
+        }
+}
+
+
 
 impl<T> Vector2D<T> {
         pub fn new(x: T, y: T) -> Vector2D<T> {
