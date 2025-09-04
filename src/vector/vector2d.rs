@@ -45,6 +45,12 @@ impl<
         }
 
         #[allow(dead_code)]
+        pub fn scalar(&self, other: T) -> Vector2D<T> {
+                Vector2D::new(self.x * other, self.y * other)
+        }
+
+
+        #[allow(dead_code)]
         pub fn perpendicular(&self) -> Vector2D<T> {
                 Vector2D::new(-self.y, self.x)
         }
