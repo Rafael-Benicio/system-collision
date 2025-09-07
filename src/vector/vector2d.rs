@@ -85,6 +85,36 @@ impl Sub for Vector2D<f32> {
         }
 }
 
+impl Add for Vector2D<i32> {
+        type Output = Vector2D<i32>;
+        fn add(self, other: Vector2D<i32>) -> Self::Output {
+                Vector2D::new(&self.x + &other.x, &self.y + &other.y)
+        }
+}
+
+impl Add for Vector2D<f32> {
+        type Output = Vector2D<f32>;
+        fn add(self, other: Vector2D<f32>) -> Self::Output {
+                Vector2D::new(&self.x + &other.x, &self.y + &other.y)
+        }
+}
+
+
+impl Neg for Vector2D<i32> {
+        type Output = Vector2D<i32>;
+        fn neg(self) -> Self::Output {
+                Vector2D::new(-self.x, -self.y)
+        }
+}
+
+impl Neg for Vector2D<f32> {
+        type Output = Vector2D<f32>;
+        fn neg(self) -> Self::Output {
+                Vector2D::new(-self.x, -self.y)
+        }
+}
+
+
 impl Vector2D<f32> {
         #[allow(dead_code)]
         pub fn normalize(&self) -> Vector2D<f32> {
