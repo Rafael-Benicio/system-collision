@@ -1,8 +1,7 @@
-use std::fmt;
-use std::fmt::{Display,Formatter};
 use std::default::Default;
-use std::ops::{Add, Mul, Neg, Sub};
-
+use std::fmt;
+use std::fmt::{Display, Formatter};
+use std::ops::{Add, Div, Mul, Neg, Sub};
 
 #[derive(Clone, Copy, Debug)]
 pub struct Vector2D<T> {
@@ -10,19 +9,17 @@ pub struct Vector2D<T> {
         pub y: T,
 }
 
-impl Display for Vector2D<i32>{
-        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { 
-                write!(f,"Vector2D<{},{}>", self.x, self.y)
+impl Display for Vector2D<i32> {
+        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+                write!(f, "Vector2D<{},{}>", self.x, self.y)
         }
 }
 
-impl Display for Vector2D<u32>{
-        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result { 
-                write!(f,"Vector2D<{},{}>", self.x, self.y)
+impl Display for Vector2D<u32> {
+        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
+                write!(f, "Vector2D<{},{}>", self.x, self.y)
         }
 }
-
-
 
 impl<T> Vector2D<T> {
         pub fn new(x: T, y: T) -> Vector2D<T> {
@@ -36,7 +33,8 @@ impl<
                         + Mul<Output = T>
                         + Default
                         + Copy
-                        + Sub<Output = T>,
+                        + Sub<Output = T>
+                        + Div<Output = T>,
         > Vector2D<T>
 {
         #[allow(dead_code)]
@@ -49,6 +47,10 @@ impl<
                 Vector2D::new(self.x * other, self.y * other)
         }
 
+        #[allow(dead_code)]
+        pub fn div(&self, other: T) -> Vector2D<T> {
+                Vector2D::new(self.x / other, self.y / other)
+        }
 
         #[allow(dead_code)]
         pub fn perpendicular(&self) -> Vector2D<T> {
